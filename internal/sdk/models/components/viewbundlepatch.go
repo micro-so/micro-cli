@@ -20,6 +20,14 @@ const (
 func (e ViewBundlePatchCombinator) ToPointer() *ViewBundlePatchCombinator {
 	return &e
 }
+
+// ViewBundlePatchCombinatorValues returns every known ViewBundlePatchCombinator value in schema order.
+func ViewBundlePatchCombinatorValues() []ViewBundlePatchCombinator {
+	return []ViewBundlePatchCombinator{
+		ViewBundlePatchCombinatorAnd,
+		ViewBundlePatchCombinatorOr,
+	}
+}
 func (e *ViewBundlePatchCombinator) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -82,7 +90,14 @@ func CreateViewBundlePatchGroupHiddenOptionIdsUnionViewBundlePatchGroupHiddenOpt
 	}
 }
 
-func (u *ViewBundlePatchGroupHiddenOptionIdsUnion) UnmarshalJSON(data []byte) error {
+func (u *ViewBundlePatchGroupHiddenOptionIdsUnion) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ViewBundlePatchGroupHiddenOptionIdsUnion{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
