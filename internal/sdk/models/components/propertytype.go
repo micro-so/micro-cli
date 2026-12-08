@@ -46,6 +46,46 @@ func (e PropertyType) ToPointer() *PropertyType {
 	return &e
 }
 
+// PropertyTypeValues returns every known PropertyType value in schema order.
+func PropertyTypeValues() []PropertyType {
+	return []PropertyType{
+		PropertyTypeNum,
+		PropertyTypeStr,
+		PropertyTypeBool,
+		PropertyTypeDate,
+		PropertyTypeText,
+		PropertyTypeByte,
+		PropertyTypeSelectStr,
+		PropertyTypeMultiStr,
+		PropertyTypeMultiselectStr,
+		PropertyTypeJsonb,
+		PropertyTypeRefIdentity,
+		PropertyTypeRefUser,
+		PropertyTypeRefOrganization,
+		PropertyTypeRefOrganizationUser,
+		PropertyTypeRefContact,
+		PropertyTypeRefThread,
+		PropertyTypeRefMessage,
+		PropertyTypeRefEvent,
+		PropertyTypeRefAccount,
+		PropertyTypeMultirefAiChatMessage,
+		PropertyTypeMultirefAction,
+		PropertyTypeMultirefContact,
+		PropertyTypeMultirefLabel,
+		PropertyTypeMultirefThread,
+		PropertyTypeMultirefMessages,
+		PropertyTypeMultirefDocument,
+		PropertyTypeMultirefIdentity,
+		PropertyTypeMultirefOrganization,
+		PropertyTypeMultirefOrganizationUser,
+		PropertyTypeMultirefEngagement,
+		PropertyTypeMultirefAttendee,
+		PropertyTypeMultirefMeetingEntry,
+		PropertyTypeMultirefReadReceipt,
+		PropertyTypeMultirefAccount,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PropertyType) IsExact() bool {
 	if e != nil {
