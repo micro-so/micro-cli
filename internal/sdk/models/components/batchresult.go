@@ -17,6 +17,14 @@ func (e BatchResultStatus) ToPointer() *BatchResultStatus {
 	return &e
 }
 
+// BatchResultStatusValues returns every known BatchResultStatus value in schema order.
+func BatchResultStatusValues() []BatchResultStatus {
+	return []BatchResultStatus{
+		BatchResultStatusOk,
+		BatchResultStatusError,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *BatchResultStatus) IsExact() bool {
 	if e != nil {
