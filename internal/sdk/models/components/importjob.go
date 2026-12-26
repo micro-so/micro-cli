@@ -20,6 +20,15 @@ func (e ImportJobStatus) ToPointer() *ImportJobStatus {
 	return &e
 }
 
+// ImportJobStatusValues returns every known ImportJobStatus value in schema order.
+func ImportJobStatusValues() []ImportJobStatus {
+	return []ImportJobStatus{
+		ImportJobStatusComplete,
+		ImportJobStatusProcessing,
+		ImportJobStatusFailed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ImportJobStatus) IsExact() bool {
 	if e != nil {

@@ -10,8 +10,10 @@ import (
 type ViewObjectType string
 
 const (
+	ViewObjectTypeComment      ViewObjectType = "comment"
 	ViewObjectTypeAction       ViewObjectType = "action"
 	ViewObjectTypeDeal         ViewObjectType = "deal"
+	ViewObjectTypeEngagement   ViewObjectType = "engagement"
 	ViewObjectTypeDocument     ViewObjectType = "document"
 	ViewObjectTypeEvent        ViewObjectType = "event"
 	ViewObjectTypeIdentity     ViewObjectType = "identity"
@@ -21,15 +23,33 @@ const (
 func (e ViewObjectType) ToPointer() *ViewObjectType {
 	return &e
 }
+
+// ViewObjectTypeValues returns every known ViewObjectType value in schema order.
+func ViewObjectTypeValues() []ViewObjectType {
+	return []ViewObjectType{
+		ViewObjectTypeComment,
+		ViewObjectTypeAction,
+		ViewObjectTypeDeal,
+		ViewObjectTypeEngagement,
+		ViewObjectTypeDocument,
+		ViewObjectTypeEvent,
+		ViewObjectTypeIdentity,
+		ViewObjectTypeOrganization,
+	}
+}
 func (e *ViewObjectType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
+	case "comment":
+		fallthrough
 	case "action":
 		fallthrough
 	case "deal":
+		fallthrough
+	case "engagement":
 		fallthrough
 	case "document":
 		fallthrough
