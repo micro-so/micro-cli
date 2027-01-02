@@ -14,6 +14,15 @@ func (e LevelEnum) ToPointer() *LevelEnum {
 	return &e
 }
 
+// LevelEnumValues returns every known LevelEnum value in schema order.
+func LevelEnumValues() []LevelEnum {
+	return []LevelEnum{
+		LevelEnumA,
+		LevelEnumR,
+		LevelEnumW,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LevelEnum) IsExact() bool {
 	if e != nil {

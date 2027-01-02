@@ -14,7 +14,9 @@ import (
 type ObjectType string
 
 const (
+	ObjectTypeComment       ObjectType = "comment"
 	ObjectTypeDeal          ObjectType = "deal"
+	ObjectTypeEngagement    ObjectType = "engagement"
 	ObjectTypeIdentity      ObjectType = "identity"
 	ObjectTypeAiChatThread  ObjectType = "ai_chat_thread"
 	ObjectTypeAiChatMessage ObjectType = "ai_chat_message"
@@ -28,13 +30,34 @@ const (
 func (e ObjectType) ToPointer() *ObjectType {
 	return &e
 }
+
+// ObjectTypeValues returns every known ObjectType value in schema order.
+func ObjectTypeValues() []ObjectType {
+	return []ObjectType{
+		ObjectTypeComment,
+		ObjectTypeDeal,
+		ObjectTypeEngagement,
+		ObjectTypeIdentity,
+		ObjectTypeAiChatThread,
+		ObjectTypeAiChatMessage,
+		ObjectTypeDocument,
+		ObjectTypeOrganization,
+		ObjectTypeContact,
+		ObjectTypeAction,
+		ObjectTypeEvent,
+	}
+}
 func (e *ObjectType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
+	case "comment":
+		fallthrough
 	case "deal":
+		fallthrough
+	case "engagement":
 		fallthrough
 	case "identity":
 		fallthrough
@@ -101,7 +124,14 @@ func CreateFilterArrayOfStr(arrayOfStr []string) Filter {
 	}
 }
 
-func (u *Filter) UnmarshalJSON(data []byte) error {
+func (u *Filter) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = Filter{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
@@ -183,6 +213,14 @@ const (
 func (e Sort) ToPointer() *Sort {
 	return &e
 }
+
+// SortValues returns every known Sort value in schema order.
+func SortValues() []Sort {
+	return []Sort{
+		SortAsc,
+		SortDesc,
+	}
+}
 func (e *Sort) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -209,6 +247,14 @@ const (
 
 func (e Combinator) ToPointer() *Combinator {
 	return &e
+}
+
+// CombinatorValues returns every known Combinator value in schema order.
+func CombinatorValues() []Combinator {
+	return []Combinator{
+		CombinatorAnd,
+		CombinatorOr,
+	}
 }
 func (e *Combinator) UnmarshalJSON(data []byte) error {
 	var v string
@@ -345,7 +391,14 @@ func CreateIDArrayOfStr(arrayOfStr []string) ID {
 	}
 }
 
-func (u *ID) UnmarshalJSON(data []byte) error {
+func (u *ID) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ID{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
 
 	var candidates []utils.UnionCandidate
 
@@ -404,7 +457,7 @@ func (u ID) MarshalJSON() ([]byte, error) {
 
 type QueryRequestBody struct {
 	Query Query `json:"query"`
-	// Alternative location for the opaque cursor (sibling of `query`). Use whichever feels more natural; if both are present, `query.cursor` wins.
+	// Alternative location for the opaque cursor (a sibling of `query`). Use whichever feels more natural; if both are present, `query.cursor` wins.
 	Cursor *string `json:"cursor,omitzero"`
 	// When true, the response includes a `total` field with the unpaginated row count. Costs an additional pass over the result set — for unfiltered totals prefer `GET /v2/prism/{teamId}/{objectType}/count` instead.
 	IncludeTotal *bool    `default:"false" json:"include_total"`
