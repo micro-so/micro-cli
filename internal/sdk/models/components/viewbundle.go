@@ -5,6 +5,7 @@ package components
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"openapi/internal/sdk/optionalnullable"
 	"openapi/internal/sdk/sdkinternal/utils"
 )
@@ -18,6 +19,14 @@ const (
 
 func (e ViewBundleCombinator) ToPointer() *ViewBundleCombinator {
 	return &e
+}
+
+// ViewBundleCombinatorValues returns every known ViewBundleCombinator value in schema order.
+func ViewBundleCombinatorValues() []ViewBundleCombinator {
+	return []ViewBundleCombinator{
+		ViewBundleCombinatorAnd,
+		ViewBundleCombinatorOr,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -95,6 +104,7 @@ func (u ViewBundleGroupHiddenOptionIdsUnion) IsUnknown() bool {
 }
 
 func (u *ViewBundleGroupHiddenOptionIdsUnion) UnmarshalJSON(data []byte) error {
+	*u = ViewBundleGroupHiddenOptionIdsUnion{}
 
 	var candidates []utils.UnionCandidate
 
@@ -116,6 +126,9 @@ func (u *ViewBundleGroupHiddenOptionIdsUnion) UnmarshalJSON(data []byte) error {
 	}
 
 	if len(candidates) == 0 {
+		if !json.Valid(data) {
+			return fmt.Errorf("could not unmarshal `%s` into any supported union types for ViewBundleGroupHiddenOptionIdsUnion", string(data))
+		}
 		u.UnknownRaw = json.RawMessage(data)
 		u.Type = ViewBundleGroupHiddenOptionIdsUnionTypeUnknown
 		return nil
@@ -140,6 +153,9 @@ func (u *ViewBundleGroupHiddenOptionIdsUnion) UnmarshalJSON(data []byte) error {
 		return nil
 	}
 
+	if !json.Valid(data) {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for ViewBundleGroupHiddenOptionIdsUnion", string(data))
+	}
 	u.UnknownRaw = json.RawMessage(data)
 	u.Type = ViewBundleGroupHiddenOptionIdsUnionTypeUnknown
 	return nil

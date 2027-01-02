@@ -10,7 +10,9 @@ import (
 type ObjectType string
 
 const (
+	ObjectTypeComment       ObjectType = "comment"
 	ObjectTypeDeal          ObjectType = "deal"
+	ObjectTypeEngagement    ObjectType = "engagement"
 	ObjectTypeIdentity      ObjectType = "identity"
 	ObjectTypeAiChatThread  ObjectType = "ai_chat_thread"
 	ObjectTypeAiChatMessage ObjectType = "ai_chat_message"
@@ -24,13 +26,34 @@ const (
 func (e ObjectType) ToPointer() *ObjectType {
 	return &e
 }
+
+// ObjectTypeValues returns every known ObjectType value in schema order.
+func ObjectTypeValues() []ObjectType {
+	return []ObjectType{
+		ObjectTypeComment,
+		ObjectTypeDeal,
+		ObjectTypeEngagement,
+		ObjectTypeIdentity,
+		ObjectTypeAiChatThread,
+		ObjectTypeAiChatMessage,
+		ObjectTypeDocument,
+		ObjectTypeAction,
+		ObjectTypeEvent,
+		ObjectTypeOrganization,
+		ObjectTypeContact,
+	}
+}
 func (e *ObjectType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
+	case "comment":
+		fallthrough
 	case "deal":
+		fallthrough
+	case "engagement":
 		fallthrough
 	case "identity":
 		fallthrough
